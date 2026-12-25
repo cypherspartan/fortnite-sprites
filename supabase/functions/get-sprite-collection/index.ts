@@ -311,8 +311,6 @@ if (newSeasonDetected) {
         season: seasonMetadata.season,
         name: seasonMetadata.name,
         game_version: collectionData.data.gameVersion,
-        date_begin: seasonDateBegin,
-        date_end: seasonDateEnd,
         is_current: true,
       })
       .select("id")
@@ -339,8 +337,6 @@ if (newSeasonDetected) {
       .from("seasons")
       .update({
         game_version: collectionData.data.gameVersion,
-        date_begin: seasonDateBegin,
-        date_end: seasonDateEnd,
       })
       .eq("id", seasonId);
 
