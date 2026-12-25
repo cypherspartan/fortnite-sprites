@@ -926,6 +926,12 @@
                     const SPRITE_DATA_URL =
                         'https://uzqkrcewhgndvfoxmoyq.supabase.co/functions/v1/get-sprite-data';
 
+                    const SEASON_DATE_BEGIN_DISPLAY =
+                        'November 28, 2026 at 2:00 PM UTC';
+
+                    const SEASON_DATE_END_DISPLAY =
+                        'November 28, 2027 at 2:00 PM UTC';
+
                     const REFRESH_INTERVAL_MS =
                         5 * 60 * 1000; // 5 minutes
 
@@ -2047,18 +2053,10 @@
                         dashboardMeta.innerHTML =
                             'Fortnite Version: ' +
                             escapeHtml(season.gameVersion) +
-                            (
-                                season.dateBegin
-                                    ? '<br>Season Begin: ' +
-                                      escapeHtml(formatSeasonDate(season.dateBegin))
-                                    : ''
-                            ) +
-                            (
-                                season.dateEnd
-                                    ? '<br>Season End: ' +
-                                      escapeHtml(formatSeasonDate(season.dateEnd))
-                                    : ''
-                            );
+                            '<br>Season Begin: ' +
+                            escapeHtml(SEASON_DATE_BEGIN_DISPLAY) +
+                            '<br>Season End: ' +
+                            escapeHtml(SEASON_DATE_END_DISPLAY);
 
                         const s =
                             season.stats ||
