@@ -916,7 +916,30 @@
             <script>
 
                 (async function () {
+                    // =========================================================
+                    // HARDCODED SEASON DATES
+                    // =========================================================
+                    const SEASON_DATES = {
+                        C7S3: {
+                            begin: 'June 18, 2026',
+                            end: 'August 13, 2026'
+                        },
+                    
+                        C7S4: {
+                            begin: 'August 13, 2026',
+                            end: 'November 8, 2026'
+                        },
+                    
+                        C7S5: {
+                            begin: 'November 8, 2026',
+                            end: 'December 12, 2026'
+                        },
 
+                        C8S1: {
+                            begin: 'December 5, 2026',
+                            end: 'March 3, 2027'
+                        }
+                    };
                     // =========================================================
                     // SPRITE DATA
                     // =========================================================
@@ -2043,14 +2066,15 @@
                             season.season +
                             ' — ' +
                             season.name;
-
-                        dashboardMeta.innerHTML =
-                            'Fortnite Version: ' +
-                            escapeHtml(season.gameVersion) +
-                            '<br>Season Begin: ' +
-                            escapeHtml(SEASON_DATE_BEGIN_DISPLAY) +
-                            '<br>Season End: ' +
-                            escapeHtml(SEASON_DATE_END_DISPLAY);
+                            const seasonDates = SEASON_DATES[season.key] || {};
+                            
+                            dashboardMeta.innerHTML =
+                                'Fortnite Version: ' +
+                                escapeHtml(season.gameVersion) +
+                                '<br>Season Begin: ' +
+                                escapeHtml(seasonDates.begin || 'Unknown') +
+                                '<br>Season End: ' +
+                                escapeHtml(seasonDates.end || 'Unknown');
 
                         const s =
                             season.stats ||
